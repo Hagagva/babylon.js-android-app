@@ -1,0 +1,9 @@
+{
+  "name": "Babylon.Js App",
+  "short_name": "Babylon.Js App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#10b981",
+  "description": "تطبيق مولّد بالذكاء الاصطناعي من مستودع BabylonJS/Babylon.js"
+}
