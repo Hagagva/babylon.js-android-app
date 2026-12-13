@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Babylon.Js App</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root { --accent: #10b981; --bg: #0b0f19; --card: #131b2e; --border: #243049; --text: #e2e8f0; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .header { background: linear-gradient(135deg, rgba(19,27,46,0.95), rgba(11,15,25,0.98)); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+    .badge { display: inline-block; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); border: 1px solid var(--accent); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    h1 { margin: 10px 0 6px; font-size: 20px; color: #fff; }
+    p { margin: 0; font-size: 13px; line-height: 1.6; color: #94a3b8; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tab { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: #94a3b8; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .tab.active { background: var(--accent); color: #090d14; border-color: var(--accent); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .cmd { background: #070a12; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px; direction: ltr; text-align: left; color: #38bdf8; overflow-x: auto; margin-top: 8px; }
+    .btn { width: 100%; margin-top: 10px; padding: 10px; border-radius: 10px; border: none; background: var(--accent); color: #090d14; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .chip { display: inline-block; background: #070a12; border: 1px solid var(--border); padding: 4px 9px; border-radius: 8px; font-family: monospace; font-size: 11px; margin: 3px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">Node.js / Web • AI App</span>
+    <h1>Babylon.Js App</h1>
+    <p> Babylon.js
+
+Getting started? Play directly with the Babylon.js API using our [playground](https://playground.babylonjs.com/). It also contains a lot of samples to learn how to use it.
+
+[![npm version](https://badge.fury.io/js/babylonjs.svg)](https://badge.fury.io/js/babylonjs)
+[![Build Status](https://dev.azure.com/babylonjs/ContinousIntegration/_apis/build/status/CI?branchName=master)](https://dev.azure.com/babylonjs/ContinousIntegration/_build/latest?definitionId=14&amp;branchName=master)
+[![Average time to re</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPane('home', this)">نظرة عامة</button>
+    <button class="tab" onclick="showPane('run', this)">التشغيل السريع</button>
+    <button class="tab" onclick="showPane('files', this)">البنية (10045)</button>
+  </div>
+
+  <div id="pane-home" class="pane">
+    <div class="card">
+      <strong style="color:#fff;font-size:14px;">المستودع المصدري المدمج</strong>
+      <div class="cmd">https://github.com/BabylonJS/Babylon.js</div>
+      <button class="btn" onclick="copyCmd('git clone https://github.com/BabylonJS/Babylon.js.git', this)">نسخ أمر الاستنساخ Git Clone</button>
+    </div>
+  </div>
+
+  <div id="pane-run" class="pane" style="display:none;">
+    <div class="card">
+      <strong style="color:#fff;font-size:14px;">خطوات التشغيل والبناء التلقائي</strong>
+      <div class="cmd">git clone https://github.com/BabylonJS/Babylon.js.git<br>cd Babylon.js</div>
+      <button class="btn" onclick="copyCmd('git clone https://github.com/BabylonJS/Babylon.js.git && cd Babylon.js', this)">نسخ الأوامر</button>
+    </div>
+  </div>
+
+  <div id="pane-files" class="pane" style="display:none;">
+    <div class="card">
+      <strong style="color:#fff;font-size:14px;display:block;margin-bottom:8px;">المجلدات الرئيسية في المستودع:</strong>
+      <span class="chip">.azure-pipelines</span><span class="chip">.build</span><span class="chip">.editorconfig</span><span class="chip">.gitattributes</span><span class="chip">.githooks</span><span class="chip">.github</span><span class="chip">.gitignore</span><span class="chip">.hintrc</span><span class="chip">.npmrc</span><span class="chip">.prettierignore</span><span class="chip">.prettierrc</span><span class="chip">.vscode</span>
+    </div>
+  </div>
+
+  <script>
+    function showPane(id, btn) {
+      document.querySelectorAll('.pane').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('pane-' + id).style.display = 'block';
+      btn.classList.add('active');
+    }
+    function copyCmd(txt, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const old = btn.textContent;
+      btn.textContent = '✓ تم النسخ بنجاح!';
+      setTimeout(() => btn.textContent = old, 1800);
+    }
+  </script>
+</body>
+</html>
